@@ -1,0 +1,16 @@
+[project]
+name = "infoguide"
+version = "3.0.0"
+description = "Assistant IA d'orientation (RAG) pour les études d'ingénierie informatique en Tunisie"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "E7", "F", "B"]
+ignore = ["B008"]   # Depends(...) dans les paramètres : style standard FastAPI
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

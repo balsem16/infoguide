@@ -1,0 +1,274 @@
+[
+  {
+    "question": "Quelles matières étudie-t-on en ingénierie informatique ?",
+    "source": "matieres.pdf",
+    "keywords": [
+      "programmation",
+      "mathématiques",
+      "algorithmes",
+      "bases de données",
+      "réseaux"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quels langages de programmation faut-il apprendre ?",
+    "source": "matieres.pdf",
+    "keywords": [
+      "python",
+      "java",
+      "c++",
+      "javascript"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Est-ce qu'il faut être fort en maths ?",
+    "source": "matieres.pdf",
+    "keywords": [
+      "mathématiques",
+      "algorithmes",
+      "intelligence artificielle"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Pourquoi Python est-il important ?",
+    "source": "matieres.pdf",
+    "keywords": [
+      "machine learning",
+      "intelligence artificielle",
+      "automatisation"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quels métiers après des études d'ingénieur informatique ?",
+    "source": "debouches.pdf",
+    "keywords": [
+      "développeur",
+      "cybersécurité",
+      "data scientist",
+      "chef de projet"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Peut-on travailler à l'étranger avec ce diplôme ?",
+    "source": "debouches.pdf",
+    "keywords": [
+      "oui",
+      "demande"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Est-ce possible de travailler en freelance ?",
+    "source": "debouches.pdf",
+    "keywords": [
+      "oui",
+      "freelance",
+      "distance"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quelles universités publiques proposent l'informatique en Tunisie ?",
+    "source": "universities.pdf",
+    "keywords": [
+      "tunis el manar",
+      "manouba",
+      "carthage"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Où se trouve ESPRIT et quelles sont ses spécialités ?",
+    "source": "universities.pdf",
+    "keywords": [
+      "el ghazala",
+      "génie logiciel",
+      "big data"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quelles spécialités propose Tek-Up University ?",
+    "source": "universities.pdf",
+    "keywords": [
+      "cloud",
+      "développement logiciel",
+      "sécurité"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quel est le numéro de téléphone de l'Université de Carthage ?",
+    "source": "universities.pdf",
+    "keywords": [
+      "71 890 000"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Que propose l'ISET ?",
+    "source": "universities.pdf",
+    "keywords": [
+      "web",
+      "mobile",
+      "bases de données"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quels cours vais-je suivre pendant mes années d'ingé ?",
+    "source": "matieres.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "programmation",
+      "algorithmes",
+      "réseaux"
+    ]
+  },
+  {
+    "question": "Je suis nul en calcul, est-ce un problème pour cette filière ?",
+    "source": "matieres.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "mathématiques",
+      "algorithmes"
+    ]
+  },
+  {
+    "question": "Quel boulot je peux trouver une fois diplômé ?",
+    "source": "debouches.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "développeur",
+      "data scientist",
+      "cybersécurité"
+    ]
+  },
+  {
+    "question": "Est-ce que je pourrai bosser hors de Tunisie ?",
+    "source": "debouches.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "oui",
+      "demande"
+    ]
+  },
+  {
+    "question": "Je veux travailler depuis chez moi pour des clients, c'est faisable ?",
+    "source": "debouches.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "freelance",
+      "distance"
+    ]
+  },
+  {
+    "question": "Quelles écoles payantes enseignent le génie logiciel ?",
+    "source": "universities.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "esprit",
+      "privée"
+    ]
+  },
+  {
+    "question": "Quelle fac d'État propose la science des données ?",
+    "source": "universities.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "manouba"
+    ]
+  },
+  {
+    "question": "Quel langage est indispensable pour faire du ML ?",
+    "source": "matieres.pdf",
+    "type": "paraphrase",
+    "keywords": [
+      "python"
+    ]
+  },
+  {
+    "question": "Combien d'années durent les études d'ingénieur en Tunisie ?",
+    "source": "acces_ingenieur.pdf",
+    "keywords": [
+      "deux",
+      "trois"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quels sont les quatre concours nationaux d'entrée aux écoles d'ingénieurs ?",
+    "source": "acces_ingenieur.pdf",
+    "keywords": [
+      "mp",
+      "pc",
+      "bg"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "J'ai une licence, est-ce que je peux encore devenir ingénieur ?",
+    "source": "acces_ingenieur.pdf",
+    "keywords": [
+      "concours spécifiques"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "question": "Quelle formule de score pour entrer en licence d'informatique ?",
+    "source": "licence_lmd.pdf",
+    "keywords": [
+      "fg",
+      "info"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Combien de crédits faut-il pour une licence et un master ?",
+    "source": "licence_lmd.pdf",
+    "keywords": [
+      "180",
+      "120"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Avec quel concours peut-on intégrer l'ESSAI ?",
+    "source": "ecoles_ingenieurs.pdf",
+    "keywords": [
+      "mp"
+    ],
+    "type": "direct"
+  },
+  {
+    "question": "Quelle école publique choisir si je veux faire des télécoms ?",
+    "source": "ecoles_ingenieurs.pdf",
+    "keywords": [
+      "sup'com",
+      "télécommunications"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "question": "Le diplôme de l'ENSI est-il reconnu en Europe ?",
+    "source": "ecoles_ingenieurs.pdf",
+    "keywords": [
+      "eur-ace"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "question": "Comment est calculée la formule globale FG du bac ?",
+    "source": "licence_lmd.pdf",
+    "keywords": [
+      "mg",
+      "coefficients"
+    ],
+    "type": "direct"
+  }
+]

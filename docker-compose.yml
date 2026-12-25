@@ -1,0 +1,12 @@
+services:
+  infoguide:
+    build: .
+    container_name: infoguide
+    env_file: .env
+    ports:
+      - "7860:7860"            # http://localhost:7860  (API : http://localhost:7860/api/docs)
+    volumes:
+      - ./data:/app/data       # base SQLite + index Chroma persistants
+      - ./pdfs:/app/pdfs       # documents
+      - ./logs:/app/logs       # journaux
+    restart: unless-stopped

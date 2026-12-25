@@ -1,0 +1,18 @@
+# Déploiement sur Render.com : New + > Blueprint > choisir le dépôt GitHub
+services:
+  - type: web
+    name: infoguide
+    runtime: docker
+    plan: starter            # le plan gratuit (512 Mo) est trop juste pour les embeddings
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # à saisir dans le tableau de bord Render
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: DAILY_LIMIT
+        value: "300"
+    disk:
+      name: infoguide-data
+      mountPath: /app/data
+      sizeGB: 1

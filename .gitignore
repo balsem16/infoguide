@@ -1,0 +1,30 @@
+# Environnement & secrets
+venv/
+.venv/
+.env
+
+# PDF ajoutés par les utilisateurs depuis l'application
+pdfs/uploads/
+
+# Données générées à l'exécution (base SQLite, index Chroma, sessions, logs)
+data/
+logs/
+feedback.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Anciennes versions
+*_old.py
+
+# Système / éditeur
+desktop.ini
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Image retirée (droits non vérifiés) : ne pas publier
+front/assets/student.png

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>InfoGuide · Ta boussole en informatique</title>
+<meta name="description" content="Assistant IA d'orientation pour les études d'ingénierie informatique en Tunisie.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%233b82f6'/><stop offset='1' stop-color='%23ff7a3d'/></linearGradient></defs><circle cx='32' cy='32' r='30' fill='url(%23g)'/><path d='M32 12l7 20-7 20-7-20z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/vendor/marked.min.js"></script>
+<script src="/static/vendor/purify.min.js"></script>
+</head>
+<body>
+<div class="pattern" aria-hidden="true"></div>
+
+<!-- ================= RAIL (navigation) ================= -->
+<nav class="rail">
+  <div class="rail-logo" title="InfoGuide"><div class="orb small"></div></div>
+  <button class="rail-btn active" data-view="chat" title="Discussion"><i data-i="chat"></i><span>Chat</span></button>
+  <button class="rail-btn" data-view="quiz" title="Quiz d'orientation"><i data-i="compass"></i><span>Quiz</span></button>
+  <button class="rail-btn" data-view="compare" title="Comparateur"><i data-i="scale"></i><span>Comparer</span></button>
+  <button class="rail-btn" data-view="docs" title="Base de connaissances"><i data-i="book"></i><span>Docs</span></button>
+  <button class="rail-btn admin-only" data-view="admin" title="Tableau de bord"><i data-i="chart"></i><span>Admin</span></button>
+  <div class="rail-spacer"></div>
+  <button class="rail-btn" id="themeBtn" title="Changer de thème"><i data-i="moon"></i></button>
+  <button class="rail-btn" id="userBtn" title="Mon compte"><span class="avatar-sm" id="userAvatar">?</span></button>
+</nav>
+
+<!-- ================= SIDEBAR : HISTORIQUE ================= -->
+<aside class="history" id="history">
+  <div class="hist-head">
+    <div class="brand"><b>InfoGuide</b><small>Ta boussole en informatique</small></div>
+    <button class="icon-btn mobile-only" id="closeHist"><i data-i="x"></i></button>
+  </div>
+  <button class="btn-new" id="newChat"><i data-i="plus"></i> Nouvelle discussion <kbd>Ctrl K</kbd></button>
+  <label class="hist-search"><i data-i="search"></i><input id="searchConv" placeholder="Rechercher dans l'historique…"></label>
+  <div class="hist-list" id="convs"></div>
+  <div class="hist-foot" id="histFoot"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+  <header class="topbar">
+    <button class="icon-btn mobile-only" id="openHist"><i data-i="menu"></i></button>
+    <div class="top-title">
+      <span id="viewTitle">Nouvelle discussion</span>
+      <small id="viewSub">Pose ta question, je cherche dans les documents officiels</small>
+    </div>
+    <div class="lang-pills" id="langPills">
+      <button data-l="auto">Auto</button><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ar">ع</button><button data-l="tn">Derja</button>
+    </div>
+    <div class="top-actions chat-only">
+      <button class="icon-btn" id="shareBtn" title="Partager la discussion"><i data-i="share"></i></button>
+      <button class="icon-btn" id="pdfBtn" title="Exporter en PDF"><i data-i="printer"></i></button>
+      <button class="icon-btn" id="mdBtn" title="Exporter en Markdown"><i data-i="download"></i></button>
+    </div>
+    <div class="status" id="status" title="État du serveur"><span class="dot"></span><span class="st-txt">…</span></div>
+  </header>
+
+  <!-- ---------- VUE CHAT ---------- -->
+  <section class="view active" id="view-chat">
+    <div class="shared-banner" id="sharedBanner" hidden>
+      <i data-i="share"></i> Discussion partagée · lecture seule <a href="/" class="btn-ghost sm">Ouvrir InfoGuide →</a>
+    </div>
+    <div class="chat" id="chat"><div class="chat-inner" id="chatInner"></div></div>
+    <div class="composer-wrap" id="composerWrap">
+      <div class="composer" id="composer">
+        <div class="attach-preview" id="imgPreview" hidden></div>
+        <div class="composer-row">
+          <button class="icon-btn" id="imgBtn" title="Joindre une image (relevé de notes, emploi du temps…)"><i data-i="image"></i></button>
+          <button class="icon-btn" id="pdfUpBtn" title="Ajouter un PDF à la base"><i data-i="clip"></i></button>
+          <textarea id="input" rows="1" dir="auto" placeholder="Demande-moi n'importe quoi sur les études en informatique…"></textarea>
+          <button class="icon-btn" id="micBtn" title="Dictée vocale"><i data-i="mic"></i></button>
+          <button class="send" id="sendBtn" title="Envoyer" disabled><i data-i="send"></i></button>
+        </div>
+      </div>
+      <div class="hint"><kbd>Entrée</kbd> envoyer · <kbd>Maj+Entrée</kbd> ligne · InfoGuide peut se tromper, vérifie les infos importantes.</div>
+      <input type="file" id="imgInput" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <!-- ---------- VUE QUIZ ---------- -->
+  <section class="view" id="view-quiz"><div class="page" id="quizPage"></div></section>
+
+  <!-- ---------- VUE COMPARATEUR ---------- -->
+  <section class="view" id="view-compare"><div class="page" id="comparePage"></div></section>
+
+  <!-- ---------- VUE DOCUMENTS ---------- -->
+  <section class="view" id="view-docs"><div class="page" id="docsPage"></div></section>
+
+  <!-- ---------- VUE ADMIN ---------- -->
+  <section class="view" id="view-admin"><div class="page" id="adminPage"></div></section>
+</main>
+
+<!-- ================= MODALES ================= -->
+<div class="overlay" id="authModal">
+  <div class="modal auth">
+    <button class="icon-btn close" data-close><i data-i="x"></i></button>
+    <div class="orb"></div>
+    <h3 id="authTitle">Bon retour 👋</h3>
+    <p class="muted" id="authSub">Connecte-toi pour retrouver ton historique sur tous tes appareils.</p>
+    <div class="tabs"><button class="on" data-tab="login">Connexion</button><button data-tab="register">Inscription</button></div>
+    <form id="authForm">
+      <label class="field reg-only" hidden><span>Prénom</span><input name="name" autocomplete="given-name" placeholder="Senda"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="toi@exemple.tn"></label>
+      <label class="field"><span>Mot de passe</span><input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="6 caractères minimum"></label>
+      <div class="form-err" id="authErr"></div>
+      <button class="btn-primary wide" type="submit" id="authSubmit">Se connecter</button>
+    </form>
+    <p class="tiny muted">Le premier compte créé devient administrateur (accès au tableau de bord).</p>
+  </div>
+</div>
+
+<div class="overlay" id="promptModal">
+  <div class="modal small">
+    <h3 id="pmTitle">Renommer</h3>
+    <input class="field-input" id="pmInput">
+    <div class="modal-actions"><button class="btn-ghost" data-close>Annuler</button><button class="btn-primary" id="pmOk">Valider</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="pdfInput" accept="application/pdf" hidden>
+
+<!-- Version imprimable (export PDF) -->
+<div id="printArea"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

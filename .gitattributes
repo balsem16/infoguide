@@ -1,0 +1,4 @@
+# Scripts shell exécutés dans le conteneur Linux : toujours en fin de ligne LF
+*.sh text eol=lf
+Dockerfile text eol=lf
+deploy/nginx.conf text eol=lf
