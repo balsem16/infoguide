@@ -263,6 +263,10 @@ ruff check back front tests
 pytest -q
 ```
 
+## 🕓 Project history
+
+InfoGuide was developed and tested locally over several iterations (first prototype, Streamlit interface, hybrid retrieval, evaluation, multilingual support), then published on GitHub in December 2026. The first commit is that complete version; later changes are tracked commit by commit.
+
 ## 🛣️ Roadmap
 
 - [ ] Grow the knowledge base (admission scores, tuition, curricula per school)

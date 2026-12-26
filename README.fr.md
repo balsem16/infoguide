@@ -211,6 +211,10 @@ Relance la même commande pour mettre la démo à jour. En mode démo : l'histor
 
 ---
 
+## 🕓 Historique du projet
+
+InfoGuide a été développé et testé en local en plusieurs étapes (premier prototype, interface Streamlit, recherche hybride, évaluation, multilinguisme), puis publié sur GitHub en décembre 2026. Le premier commit correspond à cette version complète ; les changements suivants sont suivis commit par commit.
+
 ## 👤 Auteur
 **Balsam Khlil**, 4e année du cycle ingénieur Data Science & IA · [GitHub](https://github.com/balsem16)
 
