@@ -792,7 +792,7 @@ def page_chat():
               <div class="stat"><i>📄</i><div><b>{stt.get("documents", "–")}</b><small>documents</small></div></div>
               <div class="stat"><i>🏫</i><div><b>{n_uni or "–"}</b><small>établissements</small></div></div>
               <div class="stat"><i>🔎</i><div><b>{stt.get("chunks", "–")}</b><small>extraits</small></div></div>
-              <div class="stat"><i>🌍</i><div><b>5</b><small>langues</small></div></div></div>''', unsafe_allow_html=True)
+              <div class="stat"><i>🌍</i><div><b>4</b><small>langues</small></div></div></div>''', unsafe_allow_html=True)
         with right:
             if (ASSETS / "hero.png").exists():
                 st.markdown('<div class="photo">', unsafe_allow_html=True)

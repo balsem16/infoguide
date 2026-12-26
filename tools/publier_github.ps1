@@ -58,7 +58,14 @@ if ($ok -ne "o") {
 }
 
 if ($staged) {
-    git commit -m "InfoGuide 3.1 : assistant d'orientation RAG (FastAPI, Streamlit, Groq)" | Out-Null
+    git rev-parse --verify HEAD 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+        $msg = Read-Host "Message du commit (Entrée = « Mise à jour »)"
+        if (-not $msg) { $msg = "Mise à jour" }
+    } else {
+        $msg = "InfoGuide 3.1 : assistant d'orientation RAG (FastAPI, Streamlit, Groq)"
+    }
+    git commit -m $msg | Out-Null
 }
 
 if (-not (git remote | Select-String -Quiet "origin")) {

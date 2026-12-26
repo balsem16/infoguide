@@ -7,7 +7,6 @@
 **An AI orientation assistant that helps students choose their path in computer engineering in Tunisia.**
 It answers from official documents, matches students to a specialty with a quiz, and compares schools side by side.
 
-[![Live demo](https://img.shields.io/badge/🤗%20Live%20demo-Hugging%20Face-ffcc4d)](https://huggingface.co/spaces/balsem16/infoguide)
 [![CI](https://github.com/balsem16/infoguide/actions/workflows/ci.yml/badge.svg)](https://github.com/balsem16/infoguide/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -17,7 +16,7 @@ It answers from official documents, matches students to a specialty with a quiz,
 ![Groq](https://img.shields.io/badge/LLM-Groq-f55036)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-[**🚀 Try the live demo**](https://huggingface.co/spaces/balsem16/infoguide) · [Features](#-features) · [Screenshots](#-screenshots) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [Evaluation](#-rag-evaluation) · [Version française](README.fr.md)
+[Features](#-features) · [Screenshots](#-screenshots) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [Evaluation](#-rag-evaluation) · [Version française](README.fr.md)
 
 </div>
 
@@ -36,8 +35,8 @@ InfoGuide answers **only from a curated knowledge base** of PDF documents. When 
 | 🎛️ **Answer settings** | Number of extracts retrieved and follow-ups on/off, set per user |
 | 🧭 **Orientation quiz** | 7 questions produce a profile, recommended specialties with a match score, suitable schools, careers and an action plan, downloadable as a printable report |
 | ⚖️ **School comparator** | School cards (public/private, address, specialties) extracted from the PDFs, with filters. Pick 2 to 4 and get a comparison table plus a recommendation |
-| 🌍 **5 languages** | French, English, Arabic and **Tunisian Derja**, or automatic detection |
-| 🖼️ **Vision** | Attach a transcript or a timetable: a multimodal model (Llama 4 Scout) reads it |
+| 🌍 **4 languages** | French, English, Arabic and **Tunisian Derja** (Latin script), detected automatically. Questions are translated to French for retrieval, and the answer comes back in the user's language |
+| 🖼️ **Vision** | Attach a transcript or a timetable: a multimodal model (Qwen 3.8 on Groq) reads it |
 | 🎤 **Voice input** | Speech-to-text with Whisper (Groq) |
 | 🗂️ **Conversation history** | Grouped by date, searchable, pin / rename / delete. Synced to the database when logged in |
 | 🔐 **Accounts** | Sign-up / login, PBKDF2-hashed passwords, session tokens |
@@ -91,7 +90,7 @@ flowchart LR
     end
 
     DB[("🗄️ SQLite<br/>users · history · logs<br/>feedback · evals")]
-    LLM["🚀 Groq<br/>GPT-OSS · Llama 4 Vision · Whisper"]
+    LLM["🚀 Groq<br/>GPT-OSS · Qwen vision · Whisper"]
     PDF[["📄 pdfs/"]]
 
     ST & WEB -->|HTTP / NDJSON stream| R
@@ -108,7 +107,9 @@ flowchart LR
 2. **Conversational memory.** A short follow-up like *"and abroad?"* is expanded with the previous question before retrieval, and the last 8 turns go to the LLM.
 3. **Grounded generation.** The system prompt requires the model to use the retrieved context, to admit when an answer isn't in it, and never to invent addresses, phone numbers or figures.
 4. **Streaming.** The backend sends NDJSON events in order: `sources` → `token`… → `meta` → `followups` → `done`.
-5. **Model resilience.** At startup the backend asks Groq which models the account can use and picks the first one available (`gpt-oss-20b` → `gpt-oss-120b` → `qwen3-32b` → …). A model being retired does not break the app.
+5. **Model resilience.** At startup the backend asks Groq which models the account can use and picks the first one available (`gpt-oss-120b` → `gpt-oss-20b` → `qwen3-32b` → …), and the same for vision. If the large model hits its rate limit mid-request, the answer switches at once to the smaller one instead of waiting. A model being retired does not break the app.
+6. **Precise lookups.** Acronyms in the question (ESSAI, ENSI, SUP'COM…) pull in the extracts that name them, which semantic search alone often misses.
+7. **Private documents.** PDFs a user uploads are only used in that user's answers and can only be downloaded by them.
 
 ## 🚀 Quick start
 
@@ -157,7 +158,7 @@ The script creates the Space, stores `GROQ_API_KEY` from `.env` as a **secret** 
 |---|---|---|
 | `GROQ_API_KEY` | *required* | Groq API key |
 | `GROQ_MODEL` | auto | Force a text model |
-| `GROQ_VISION_MODEL` | `meta-llama/llama-4-scout-17b-16e-instruct` | Image understanding |
+| `GROQ_VISION_MODEL` | auto (`qwen/qwen3.8-27b`…) | Image understanding |
 | `GROQ_STT_MODEL` | `whisper-large-v3-turbo` | Speech-to-text |
 | `RERANK_MODEL` | *(off)* | e.g. `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` |
 | `RATE_LIMIT` | `20` | AI requests per minute per IP |
@@ -246,7 +247,7 @@ infoguide/
 ├── tests/                # Unit tests (pytest)
 ├── docs/                 # Banner & screenshots
 ├── deploy/               # nginx + start script (Docker) · deploy_hf.py (Hugging Face)
-├── .github/workflows/    # CI: ruff + compile + pytest
+├── .github/workflows/    # CI: ruff + pytest
 ├── .streamlit/           # Streamlit theme
 ├── Dockerfile · docker-compose.yml · render.yaml
 └── requirements.txt · .env.example · lancer.bat
@@ -254,7 +255,7 @@ infoguide/
 
 ## 🧪 Tests
 
-20 tests cover the database layer and the whole API end to end (streaming order, auth, per-user history, admin protection, upload validation, path traversal, rate limiting, evaluation). The LLM, embeddings and vector store are replaced by test doubles, so the suite runs offline in about 2 seconds.
+29 tests cover the database layer and the whole API end to end (streaming order, auth, per-user history, admin protection, private user documents, upload validation, path traversal, rate limiting, language detection, model fallback, evaluation). The LLM, embeddings and vector store are replaced by test doubles, so the suite runs offline in about 2 seconds.
 
 ```bash
 pip install pytest ruff

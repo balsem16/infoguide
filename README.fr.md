@@ -5,7 +5,7 @@
 > 🇬🇧 [English version](README.md)
 
 Chatbot **RAG** d'orientation pour les études d'ingénierie informatique en Tunisie.
-Stack : **FastAPI · LangChain · Chroma · Sentence-Transformers · Groq (GPT-OSS / Llama 4 Vision / Whisper) · Streamlit**, plus une interface web alternative en HTML/CSS/JS.
+Stack : **FastAPI · LangChain · Chroma · Sentence-Transformers · Groq (GPT-OSS / Qwen vision / Whisper) · Streamlit**, plus une interface web alternative en HTML/CSS/JS.
 
 ---
 
@@ -32,7 +32,7 @@ streamlit run front/frontend.py
 > 💡 Le **premier compte créé** devient **administrateur** et a accès à l'onglet Admin.
 
 ### 🤖 Modèle IA
-Groq a retiré `llama-3.1-8b-instant` en 2026. Au démarrage, le backend choisit donc **automatiquement** le premier modèle disponible sur ton compte, dans cet ordre : `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3-32b`… Le modèle utilisé s'affiche dans le terminal et dans la barre latérale. Pour en imposer un, ajoute `GROQ_MODEL=...` dans `.env`.
+Groq a retiré `llama-3.1-8b-instant` en 2026. Au démarrage, le backend choisit donc **automatiquement** le premier modèle disponible sur ton compte, dans cet ordre : `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3-32b`… Si le grand modèle atteint son quota en cours de route, la réponse bascule aussitôt sur le petit. Le modèle utilisé s'affiche dans le terminal et dans la barre latérale. Pour en imposer un, ajoute `GROQ_MODEL=...` dans `.env`.
 
 ---
 
@@ -45,7 +45,7 @@ Groq a retiré `llama-3.1-8b-instant` en 2026. Au démarrage, le backend choisit
 - **Réglages** : nombre d'extraits consultés, questions de suivi activées ou non
 - **Questions de suivi** générées automatiquement après chaque réponse
 - **Mémoire** de la conversation : les questions courtes comme « et à l'étranger ? » sont comprises
-- **5 langues** : Auto, Français, English, العربية, **Derja tunisienne** 🇹🇳
+- **4 langues** détectées automatiquement : Français, English, العربية, **Derja tunisienne** 🇹🇳 (en lettres latines). La question est traduite en français pour la recherche, la réponse revient dans la langue de l'utilisateur
 - **Vision** 🖼️ : joins une image (relevé de notes, emploi du temps…) ou colle-la avec Ctrl+V
 - Dictée vocale 🎤, lecture à voix haute 🔊, copier, régénérer, modifier une question, 👍 / 👎
 - Export **PDF** et **Markdown**, **lien de partage** en lecture seule
